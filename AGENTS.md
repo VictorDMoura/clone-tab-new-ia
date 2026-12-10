@@ -15,10 +15,12 @@
 - `npm run lint:fix` — executa o ESLint aplicando correções automáticas
 - `npm run format` — formata os arquivos do projeto com Prettier (`.prettierrc` / `.prettierignore`)
 - `npm run format:check` — verifica se os arquivos estão formatados conforme o Prettier
+- `npm run prepare` — instala os hooks Git gerenciados pelo Husky (executado automaticamente no `npm install`)
 
 ## Convenções e Manutenção
 
 - Seguir a arquitetura do Next.js App Router dentro de `app/` (React e JavaScript).
+- O hook `pre-commit` (`.husky/pre-commit`, via Husky e `lint-staged`) valida os arquivos staged com `eslint --no-warn-ignored` e `prettier --check --ignore-unknown`, bloqueando o commit em caso de erro de lint ou formatação.
 - Ao adicionar ou alterar comandos, testes, banco de dados, variáveis de ambiente ou convenções arquiteturais, atualizar este `AGENTS.md` mantendo apenas diretrizes duráveis e úteis para todas as sessões.
 
 ## Testes de Performance e MCP `chrome-devtools` (Windows)
