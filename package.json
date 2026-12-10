@@ -1,6 +1,7 @@
 {
   "name": "clone-tab-new-ia",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,21 +10,28 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "services:up": "docker compose --env-file .env.development up -d",
+    "services:stop": "docker compose --env-file .env.development stop",
+    "services:down": "docker compose --env-file .env.development down",
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
     "eslint-config-prettier": "10.2.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "3.10.2"
+    "prettier": "3.10.2",
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "eslint --no-warn-ignored",
