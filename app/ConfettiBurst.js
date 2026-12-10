@@ -54,7 +54,10 @@ export default function ConfettiBurst() {
 
     return () => {
       cancelled = true;
-      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+      if (
+        idleId !== undefined &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
         window.cancelIdleCallback(idleId);
       }
       if (timeoutId !== undefined) {
@@ -82,7 +85,7 @@ export default function ConfettiBurst() {
         setDimensions((prev) =>
           prev && prev.width === width && prev.height === height
             ? prev
-            : { width, height }
+            : { width, height },
         );
       });
     }

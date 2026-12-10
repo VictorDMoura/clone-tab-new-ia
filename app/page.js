@@ -229,7 +229,7 @@ export default function Home() {
             aria-label="Prévia da interface em construção"
           >
             <div className="preview-top">
-              <span className="preview-title">// prévia da interface</span>
+              <span className="preview-title">{"// prévia da interface"}</span>
               <span className="soon-tag">em breve</span>
             </div>
 
