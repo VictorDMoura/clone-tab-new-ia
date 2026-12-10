@@ -13,3 +13,8 @@
 ## Convenções e Manutenção
 - Seguir a arquitetura do Next.js App Router dentro de `app/` (React e JavaScript).
 - Ao adicionar ou alterar comandos, testes, banco de dados, variáveis de ambiente ou convenções arquiteturais, atualizar este `AGENTS.md` mantendo apenas diretrizes duráveis e úteis para todas as sessões.
+
+## Testes de Performance e MCP `chrome-devtools` (Windows)
+- Manter o MCP `chrome-devtools` sem `--headless` (com `--isolated`) em `~/.gemini/config/mcp_config.json` e `opencode.json` para evitar travamentos do modo headless no Windows.
+- Para o navegador acessar o servidor local, iniciar `npm run start` fora do sandbox e encerrar o processo ao final.
+- Neste ambiente, o Kaspersky injeta script com polling contínuo em HTTP `localhost`/`127.0.0.1`, o que trava `navigate_page` e `new_page`. Para evitar travamentos, navegar usando `list_pages` + `evaluate_script` (`waitForStableDom: false`, disparando `window.location.href` / `window.location.reload()` via `setTimeout`), gravar traces com `performance_start_trace` (`reload: false, autoStop: false`) + reload + `performance_stop_trace`, e rodar `lighthouse_audit` em modo `snapshot`.

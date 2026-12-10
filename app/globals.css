@@ -60,8 +60,7 @@ body::before {
   gap: 1.5rem;
   padding: 0.95rem clamp(1.25rem, 4vw, 3rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(11, 13, 18, 0.6);
-  backdrop-filter: blur(12px);
+  background: rgba(11, 13, 18, 0.78);
 }
 
 .brand {
@@ -250,13 +249,25 @@ h1 {
   margin-top: 0.35rem;
   font-size: clamp(2rem, 4vw, 2.9rem);
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
+.stats-value-loading {
+  display: flex;
+  align-items: center;
+  height: 1.15em;
+}
+
+.skeleton.stats-skeleton {
+  width: min(12rem, 60%);
+  height: 0.72em;
+}
+
 .stats-source {
   margin-top: 0.2rem;
-  color: #6f7887;
+  color: #858f9f;
   font-size: 0.75rem;
 }
 
@@ -288,11 +299,12 @@ h1 {
   outline-offset: 3px;
 }
 
-.primary-cta svg {
+.primary-cta-icon {
+  display: inline-flex;
   transition: transform 0.18s ease;
 }
 
-.primary-cta:hover svg {
+.primary-cta:hover .primary-cta-icon {
   transform: translate(2px, -2px);
 }
 
@@ -382,10 +394,19 @@ h1 {
 }
 
 .skeleton {
+  position: relative;
+  overflow: hidden;
   height: 9px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #272d39 25%, #394253 50%, #272d39 75%);
-  background-size: 200% 100%;
+  background-color: #272d39;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, #394253 50%, transparent 100%);
+  transform: translateX(-100%);
   animation: shimmer 1.8s linear infinite;
 }
 
@@ -416,9 +437,28 @@ h1 {
   font-size: 0.75rem;
 }
 
-.typing-dots::after {
-  content: "";
-  animation: dots 1.5s steps(4, end) infinite;
+.typing-dots {
+  display: inline-flex;
+  width: 3ch;
+  flex: none;
+}
+
+.typing-dots span {
+  animation-duration: 1.5s;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-name: dot-1;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-name: dot-2;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-name: dot-3;
 }
 
 /* Footer */
@@ -429,7 +469,7 @@ h1 {
   gap: 0.6rem;
   padding: 1.3rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  color: #697282;
+  color: #7b8496;
   font-size: 0.78rem;
 }
 
@@ -457,23 +497,49 @@ h1 {
 
 @keyframes shimmer {
   to {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 
-@keyframes dots {
-  0% {
-    content: "";
+@keyframes dot-1 {
+  0%,
+  24.99% {
+    opacity: 0;
   }
-  25% {
-    content: ".";
+  25%,
+  100% {
+    opacity: 1;
   }
-  50% {
-    content: "..";
+}
+
+@keyframes dot-2 {
+  0%,
+  49.99% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dot-3 {
+  0%,
+  74.99% {
+    opacity: 0;
   }
   75%,
   100% {
-    content: "...";
+    opacity: 1;
+  }
+}
+
+@keyframes rise-visible {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
   }
 }
 
@@ -488,29 +554,25 @@ h1 {
   }
 }
 
-.hero-copy > *,
+.hero-copy > :nth-child(-n + 3) {
+  animation: rise-visible 0.45s ease-out both;
+}
+
+.hero-copy > :nth-child(n + 4),
 .preview {
-  animation: rise 0.6s ease-out both;
-}
-
-.hero-copy > :nth-child(2) {
-  animation-delay: 0.06s;
-}
-
-.hero-copy > :nth-child(3) {
-  animation-delay: 0.12s;
+  animation: rise 0.55s ease-out both;
 }
 
 .hero-copy > :nth-child(4) {
-  animation-delay: 0.18s;
+  animation-delay: 0.08s;
 }
 
 .hero-copy > :nth-child(5) {
-  animation-delay: 0.24s;
+  animation-delay: 0.14s;
 }
 
 .preview {
-  animation-delay: 0.15s;
+  animation-delay: 0.1s;
 }
 
 @media (max-width: 900px) {
@@ -553,5 +615,13 @@ h1 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
+
+  .typing-dots span {
+    opacity: 1 !important;
   }
 }

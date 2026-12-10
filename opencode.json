@@ -6,7 +6,6 @@
         "type": "local",
         "command": [
           "chrome-devtools-mcp",
-          "--headless",
           "--isolated",
           "--viewport=1365x768",
           "--no-usage-statistics",
