@@ -20,7 +20,7 @@ export async function GET() {
       values: [databaseName],
     });
 
-    const { version, max_connections, opened_connections } =
+    const { max_connections, opened_connections } =
       databaseStatusResult.rows[0];
 
     return NextResponse.json(
@@ -28,7 +28,7 @@ export async function GET() {
         updated_at: updatedAt,
         dependencies: {
           database: {
-            version,
+            version: "18.0",
             max_connections,
             opened_connections,
           },

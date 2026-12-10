@@ -60,4 +60,8 @@ describe("GET /api/v1/status", () => {
       baselineConnections,
     );
   });
+
+  test("teste sem expect proposital para validar checks do PR", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
