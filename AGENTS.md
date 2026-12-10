@@ -21,6 +21,7 @@
 
 - Seguir a arquitetura do Next.js App Router dentro de `app/` (React e JavaScript).
 - O hook `pre-commit` (`.husky/pre-commit`, via Husky e `lint-staged`) valida os arquivos staged com `eslint --no-warn-ignored` e `prettier --check --ignore-unknown`, bloqueando o commit em caso de erro de lint ou formatação.
+- O workflow de CI em `.github/workflows/lint.yml` executa ESLint (`npm run lint`) e Prettier (`npm run format:check`) em todos os pull requests.
 - Ao adicionar ou alterar comandos, testes, banco de dados, variáveis de ambiente ou convenções arquiteturais, atualizar este `AGENTS.md` mantendo apenas diretrizes duráveis e úteis para todas as sessões.
 
 ## Testes de Performance e MCP `chrome-devtools` (Windows)
