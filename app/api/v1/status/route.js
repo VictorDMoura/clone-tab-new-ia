@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const updatedAt = new Date().toISOString();
+  const environment = database.getEnvironment();
 
   try {
     const databaseStatusResult = await database.query(`
@@ -22,6 +23,7 @@ export async function GET() {
     return NextResponse.json(
       {
         updated_at: updatedAt,
+        environment,
         dependencies: {
           database: {
             version,

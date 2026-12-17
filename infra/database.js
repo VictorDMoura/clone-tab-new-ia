@@ -2,6 +2,34 @@ import pg from "pg";
 
 const { Client } = pg;
 
+function getEnvironment() {
+  const vercelEnv = process.env.VERCEL_ENV?.trim().toLowerCase();
+
+  if (
+    vercelEnv === "production" ||
+    vercelEnv === "preview" ||
+    vercelEnv === "development"
+  ) {
+    return vercelEnv;
+  }
+
+  const nodeEnv = process.env.NODE_ENV?.trim().toLowerCase();
+
+  if (nodeEnv === "production") {
+    return "production";
+  }
+
+  if (nodeEnv === "test") {
+    return "test";
+  }
+
+  return "development";
+}
+
+function isHostedEnvironment(environment) {
+  return environment === "production" || environment === "preview";
+}
+
 function isLocalHost(host) {
   if (!host) {
     return false;
@@ -38,7 +66,7 @@ function normalizeConnectionStringForCustomCA(connectionString) {
   }
 }
 
-function getSSLValues({ host } = {}) {
+function getSSLValues({ host, environment = getEnvironment() } = {}) {
   const postgresCa = process.env.POSTGRES_CA?.trim();
 
   if (postgresCa) {
@@ -59,10 +87,11 @@ function getSSLValues({ host } = {}) {
     return false;
   }
 
-  return process.env.NODE_ENV === "production";
+  return isHostedEnvironment(environment);
 }
 
 function getClientConfig() {
+  const environment = getEnvironment();
   const databaseUrl = process.env.DATABASE_URL?.trim();
 
   if (databaseUrl) {
@@ -73,7 +102,7 @@ function getClientConfig() {
 
     return {
       connectionString,
-      ssl: getSSLValues({ host }),
+      ssl: getSSLValues({ host, environment }),
     };
   }
 
@@ -87,7 +116,7 @@ function getClientConfig() {
     user: process.env.POSTGRES_USER,
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
-    ssl: getSSLValues({ host }),
+    ssl: getSSLValues({ host, environment }),
   };
 }
 
@@ -116,6 +145,7 @@ const database = {
   query,
   getNewClient,
   getClientConfig,
+  getEnvironment,
 };
 
 export default database;

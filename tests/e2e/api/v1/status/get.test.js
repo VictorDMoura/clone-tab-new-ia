@@ -22,6 +22,9 @@ describe("GET /api/v1/status", () => {
     );
     expect(parsedUpdatedAt.getTime()).toBeLessThanOrEqual(afterRequest + 1000);
 
+    const expectedEnvironment = process.env.VERCEL_ENV || "development";
+    expect(responseBody.environment).toBe(expectedEnvironment);
+
     const dbStatus = responseBody.dependencies?.database;
     expect(dbStatus).toBeDefined();
     expect(dbStatus.version).toBe("19.0");

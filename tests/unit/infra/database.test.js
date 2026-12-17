@@ -11,6 +11,7 @@ const ENV_KEYS = [
   "POSTGRES_PASSWORD",
   "POSTGRES_SSL",
   "POSTGRES_CA",
+  "VERCEL_ENV",
   "NODE_ENV",
 ];
 
@@ -172,5 +173,43 @@ describe("database.getClientConfig", () => {
     const config = database.getClientConfig();
 
     expect(config.ssl).toBe(true);
+  });
+
+  test("reconhece o ambiente pela VERCEL_ENV com prioridade sobre NODE_ENV", () => {
+    process.env.NODE_ENV = "production";
+    process.env.VERCEL_ENV = "preview";
+    expect(database.getEnvironment()).toBe("preview");
+
+    process.env.VERCEL_ENV = "production";
+    expect(database.getEnvironment()).toBe("production");
+
+    process.env.VERCEL_ENV = "development";
+    expect(database.getEnvironment()).toBe("development");
+
+    delete process.env.VERCEL_ENV;
+    process.env.NODE_ENV = "production";
+    expect(database.getEnvironment()).toBe("production");
+
+    process.env.NODE_ENV = "test";
+    expect(database.getEnvironment()).toBe("test");
+
+    delete process.env.NODE_ENV;
+    expect(database.getEnvironment()).toBe("development");
+  });
+
+  test("usa VERCEL_ENV para decidir SSL automático em preview, produção e desenvolvimento", () => {
+    process.env.DATABASE_URL =
+      "postgresql://neon_user:neon_pass@ep-demo.us-east-2.aws.neon.tech/neondb";
+
+    process.env.NODE_ENV = "development";
+    process.env.VERCEL_ENV = "preview";
+    expect(database.getClientConfig().ssl).toBe(true);
+
+    process.env.VERCEL_ENV = "production";
+    expect(database.getClientConfig().ssl).toBe(true);
+
+    process.env.NODE_ENV = "production";
+    process.env.VERCEL_ENV = "development";
+    expect(database.getClientConfig().ssl).toBe(false);
   });
 });
