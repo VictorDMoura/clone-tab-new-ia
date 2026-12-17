@@ -24,7 +24,7 @@
 ## Convenções e Manutenção
 
 - Seguir a arquitetura do Next.js App Router dentro de `app/` (React e JavaScript).
-- Banco de dados local: PostgreSQL `19.0` rodando via Docker Compose (`compose.yaml`) com credenciais em `.env.development` (ignorado pelo Git via `.env*`), acesso centralizado em `infra/database.js` e volume persistente montado em `/var/lib/postgresql` (padrão do PostgreSQL 18+).
+- Banco de dados: PostgreSQL `19.0` local via Docker Compose (`compose.yaml`) com credenciais em `.env.development` (ignorado pelo Git via `.env*`) e volume persistente montado em `/var/lib/postgresql` (padrão do PostgreSQL 18+). O acesso centralizado em `infra/database.js` prioriza `DATABASE_URL` quando definida (com fallback para `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_DB` e `POSTGRES_PASSWORD`) e habilita SSL via `POSTGRES_CA`, `POSTGRES_SSL`, parâmetros SSL da `DATABASE_URL` ou automaticamente em `NODE_ENV=production` para hosts não locais.
 - **Regra obrigatória de testes E2E:** toda rota criada na aplicação precisa ter um teste E2E correspondente em `tests/e2e/` (ex.: `tests/e2e/api/v1/status/get.test.js`) que acesse o servidor HTTP e o banco de dados de verdade (sem mocks de servidor ou banco).
 - O hook `pre-commit` (`.husky/pre-commit`, via Husky e `lint-staged`) valida os arquivos staged com `eslint --no-warn-ignored` e `prettier --check --ignore-unknown`, bloqueando o commit em caso de erro de lint ou formatação.
 - Os workflows de CI em `.github/workflows/lint.yml` (ESLint e Prettier) e `.github/workflows/tests.yml` (testes E2E com `npm test` contra PostgreSQL `19.0`) são executados em todos os pull requests.
